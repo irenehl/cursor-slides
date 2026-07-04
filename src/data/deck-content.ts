@@ -85,8 +85,8 @@ export const mentorSlugs: StaffPhotoSlug[] = STAFF_PHOTO_SLUGS;
 const S = "/sponsors";
 
 export const prizeHeadlines = [
-  { value: "$365", label: "En créditos para cada builder", sublabel: "Desde el día uno" },
-  { value: "$33K+", label: "Valor total en premios", sublabel: "Tracks de sponsors y podio" },
+  { value: "$557", label: "En créditos para cada builder", sublabel: "Desde el día uno" },
+  { value: "$110K", label: "Recolectados en créditos y premios", sublabel: "Tracks de sponsors y podio" },
 ] as const;
 
 export interface ParticipantCredit {
@@ -99,14 +99,17 @@ export interface ParticipantCredit {
 }
 
 export const participantCredits: ParticipantCredit[] = [
-  { id: "cursor", name: "Cursor", perk: "1 mes de Pro+", value: "$60", lightSrc: `${S}/cursor-light.svg`, darkSrc: `${S}/cursor-dark.svg` },
-  { id: "codex", name: "Codex", perk: "1 mes GPT Plus + $50 API", value: "$70", lightSrc: `${S}/codex-logo.svg`, darkSrc: `${S}/codex.svg` },
-  { id: "elevenlabs", name: "ElevenLabs", perk: "1 mes de Creator", value: "$22", lightSrc: `${S}/elevenlabs-light.svg`, darkSrc: `${S}/elevenlabs-dark.svg` },
-  { id: "n8n", name: "n8n", perk: "1 mes de Pro", value: "$60", lightSrc: `${S}/n8n-logo.svg`, darkSrc: `${S}/n8n-logo-dark.svg` },
+  { id: "codex", name: "Codex", perk: "$100 créditos Codex + $50 API OpenAI", value: "$100 + $50", lightSrc: `${S}/codex-logo.svg`, darkSrc: `${S}/codex.svg` },
   { id: "zavu", name: "Zavu", perk: "3 meses de Hobby", value: "$75", lightSrc: `${S}/zavu-light.svg`, darkSrc: `${S}/zavu-dark.svg` },
-  { id: "supabase", name: "Supabase", perk: "2 meses de Pro", value: "$38", lightSrc: `${S}/supabase-light.svg`, darkSrc: `${S}/supabase.svg` },
-  { id: "firecrawl", name: "Firecrawl", perk: "10K créditos", value: "~$20", lightSrc: `${S}/firecrawl-light.svg`, darkSrc: `${S}/firecrawl-dark.svg` },
-  { id: "devin", name: "Devin", perk: "Créditos API", value: "$20" },
+  { id: "elevenlabs", name: "ElevenLabs", perk: "1 mes de Creator", value: "$22", lightSrc: `${S}/elevenlabs-light.svg`, darkSrc: `${S}/elevenlabs-dark.svg` },
+  { id: "cognition", name: "Devin", perk: "Créditos API", value: "$40", lightSrc: `${S}/cognition-light.svg`, darkSrc: `${S}/cognition-dark.svg` },
+  { id: "exa", name: "Exa", perk: "$50 en créditos de búsqueda", value: "$50", lightSrc: `${S}/exa-light.svg`, darkSrc: `${S}/exa-dark.svg` },
+  { id: "wispr", name: "Wispr Flow", perk: "Trial Wispr Flow Pro", value: "$50", lightSrc: `${S}/wispr-light.svg`, darkSrc: `${S}/wispr-dark.svg` },
+  { id: "n8n", name: "n8n", perk: "1 mes de Pro", value: "$60", lightSrc: `${S}/n8n-logo.svg`, darkSrc: `${S}/n8n-logo-dark.svg` },
+  { id: "cursor", name: "Cursor", perk: "1 mes de Pro+", value: "$50", lightSrc: `${S}/cursor-light.svg`, darkSrc: `${S}/cursor-dark.svg` },
+  { id: "firecrawl", name: "Firecrawl", perk: "10K créditos", value: "$20", lightSrc: `${S}/firecrawl-light.svg`, darkSrc: `${S}/firecrawl-dark.svg` },
+  { id: "langsmith", name: "LangSmith", perk: "2 meses de Pro", value: "$40" },
+  { id: "fal", name: "Fal", perk: "$100 créditos por equipo", value: "$100", lightSrc: `${S}/fal-light.svg`, darkSrc: `${S}/fal-dark.svg` },
 ];
 
 export interface SponsorTrack {
@@ -126,15 +129,42 @@ export const sponsorTracks: SponsorTrack[] = [
 
 export interface PodiumPlace {
   place: string;
-  cash: string;
-  perks: string[];
+  total: string;
+  items: { label: string; amount: string; detail?: string }[];
 }
 
+export const podiumProjection = "proyección @ 4 miembros";
+
 export const podium: PodiumPlace[] = [
-  { place: "1er lugar", cash: "$500", perks: ["Créditos Cursor $250 / miembro", "3 meses ElevenLabs Pro $297 / miembro"] },
-  { place: "2do lugar", cash: "$300", perks: ["Créditos Cursor $150 / miembro"] },
-  { place: "3er lugar", cash: "$200", perks: ["Créditos Cursor $100 / miembro"] },
+  {
+    place: "1er lugar",
+    total: "~$2.7K",
+    items: [
+      { label: "Efectivo para el equipo", amount: "$500" },
+      { label: "Créditos Cursor [total equipo]", amount: "$1,000", detail: "($250 × 4)" },
+      { label: "3 meses ElevenLabs Pro [total equipo]", amount: "~$1,200", detail: "($297 × 4)" },
+    ],
+  },
+  {
+    place: "2do lugar",
+    total: "$900",
+    items: [
+      { label: "Efectivo para el equipo", amount: "$300" },
+      { label: "Créditos Cursor [total equipo]", amount: "$600", detail: "($150 × 4)" },
+    ],
+  },
+  {
+    place: "3er lugar",
+    total: "$600",
+    items: [
+      { label: "Efectivo para el equipo", amount: "$200" },
+      { label: "Créditos Cursor [total equipo]", amount: "$400", detail: "($100 × 4)" },
+    ],
+  },
 ];
+
+export const podiumFooter =
+  "Equipos de 2–5 · totales proyectados con 4 (ej.) · totales del podio redondeados · Los créditos por miembro se multiplican por el tamaño del equipo; el efectivo es por equipo.";
 
 export interface AgendaEntry {
   when: string;
@@ -159,12 +189,12 @@ export const venue = {
   city: "San Salvador",
 };
 
-export const submissionEligibility = [
-  "Equipos de 4–5 personas",
-  "Cada miembro se registra en Luma",
-  "Asistencia presencial obligatoria",
-  "Abierto a toda Centroamérica",
-  "Todos los niveles de experiencia",
+export const submissionHub = [
+  "Entrá al hub con el mismo email de Luma",
+  "Un integrante crea el equipo en el formulario",
+  "Poné tu nombre — recibís un código de equipo",
+  "Compartí el código; el resto se une después",
+  "Con ese código llenan los checkpoints del evento",
 ];
 
 export const submissionRules = [
@@ -205,28 +235,28 @@ export const rubricCriteria: RubricCriterion[] = [
   {
     id: "build-in-public",
     title: "Build in public",
-    weight: 30,
+    weight: 20,
     tagline: "Documentá el proceso como un journal, no solo lo técnico.",
     points: [
-      { label: "Journal del proceso: fotos, avances, detrás de cámaras", pts: 12 },
-      { label: "Presencia en redes: posts, tweets, hilos", pts: 10 },
-      { label: "Tracking de progreso del proyecto", pts: 8 },
+      { label: "Journal del proceso: fotos, avances, detrás de cámaras", pts: 8 },
+      { label: "Presencia en redes: posts, tweets, hilos", pts: 7 },
+      { label: "Tracking de progreso del proyecto", pts: 5 },
     ],
   },
   {
     id: "be-the-best",
     title: "Be the best",
-    weight: 20,
+    weight: 30,
     tagline: "Háganlo al 100% — la mejor versión de todo.",
     points: [
-      { label: "Ambición y originalidad de la idea", pts: 10 },
-      { label: "Acabado y pulido del resultado", pts: 10 },
+      { label: "Ambición y originalidad de la idea", pts: 15 },
+      { label: "Acabado y pulido del resultado", pts: 15 },
     ],
   },
 ];
 
 export const rubricBonuses = [
-  { label: "Post más viral", pts: "+3" },
-  { label: "Mejor foto del evento", pts: "+2" },
-  { label: "Mejor hilo del proyecto", pts: "+3" },
+  { label: "Post más viral", pts: "+15" },
+  { label: "Mejor foto del evento", pts: "+10" },
+  { label: "Mejor hilo del proyecto", pts: "+5" },
 ];

@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 
 import { SlideFrame } from "./slide-frame";
 import {
-  submissionEligibility,
+  submissionHub,
   submissionRules,
   submissionPrepare,
 } from "../data/deck-content";
@@ -10,9 +10,9 @@ import {
 const ease = [0.16, 1, 0.3, 1] as const;
 
 const columns = [
-  { label: "A · Elegibilidad", items: submissionEligibility },
+  { label: "A · Equipo en el hub", items: submissionHub },
   { label: "B · Reglas", items: submissionRules },
-  { label: "C · Qué preparar", items: submissionPrepare },
+  { label: "C · Envío final", items: submissionPrepare },
 ];
 
 export function SlideSubmit() {
@@ -45,7 +45,7 @@ export function SlideSubmit() {
                 {col.items.map((item) => (
                   <li key={item} className="flex gap-3">
                     <span className="mt-[2px] text-accent">&rarr;</span>
-                    <span className="font-display text-[1.05rem] leading-snug text-fg-2">
+                    <span className="font-display text-[0.98rem] leading-snug text-fg-2">
                       {item}
                     </span>
                   </li>
@@ -56,12 +56,12 @@ export function SlideSubmit() {
         </div>
 
         <motion.p
-          className="mt-8 font-mono text-[0.8rem] tracking-[0.14em] uppercase text-fg-4"
+          className="mt-8 font-mono text-[0.78rem] tracking-[0.12em] uppercase text-fg-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.55, ease }}
         >
-          Un envío por equipo · toma unos 5 minutos desde el hub
+          Equipos de 4–5 · un envío final por equipo · mismo email de Luma en el hub
         </motion.p>
       </div>
     </SlideFrame>

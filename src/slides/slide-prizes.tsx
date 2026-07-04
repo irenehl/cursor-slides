@@ -11,7 +11,7 @@ export function SlidePrizes() {
     <SlideFrame kicker="Premios">
       <div className="flex flex-col">
         <motion.h2
-          className="max-w-[22ch] font-display text-[64px] font-bold uppercase leading-[0.95] tracking-[-0.02em] text-fg"
+          className="max-w-[22ch] font-display text-[56px] font-bold uppercase leading-[0.95] tracking-[-0.02em] text-fg"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease }}
@@ -48,29 +48,29 @@ export function SlidePrizes() {
           Todos los participantes reciben · por builder
         </motion.p>
 
-        <div className="mt-5 grid grid-cols-4 gap-4">
+        <div className="mt-6 grid grid-cols-4 gap-3">
           {participantCredits.map((c, i) => (
             <motion.div
               key={c.id}
-              className="flex flex-col gap-3 border border-border bg-surface px-6 py-5"
+              className="flex flex-col gap-2 border border-border bg-surface px-5 py-4"
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.45 + i * 0.05, ease }}
+              transition={{ duration: 0.45, delay: 0.45 + i * 0.04, ease }}
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 {c.lightSrc ? (
                   <ThemedLogoImg
                     lightSrc={c.lightSrc}
                     darkSrc={c.darkSrc}
                     alt={c.name}
-                    className="h-[22px] w-auto max-w-[110px] object-contain object-left"
+                    className="h-[18px] w-auto max-w-[96px] object-contain object-left"
                   />
                 ) : (
-                  <span className="font-display text-[1.1rem] font-semibold text-fg">{c.name}</span>
+                  <span className="font-display text-[1rem] font-semibold text-fg">{c.name}</span>
                 )}
-                <span className="font-mono text-[1rem] font-medium text-accent">{c.value}</span>
+                <span className="shrink-0 font-mono text-[0.9rem] font-medium text-accent">{c.value}</span>
               </div>
-              <span className="font-display text-[0.98rem] leading-tight text-fg-2">{c.perk}</span>
+              <span className="font-display text-[0.9rem] leading-tight text-fg-2">{c.perk}</span>
             </motion.div>
           ))}
         </div>

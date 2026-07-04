@@ -10,6 +10,7 @@ import { SlideMentors } from "./slide-mentors";
 import { SlideConcepts } from "./slide-concepts";
 import { SlidePrizes } from "./slide-prizes";
 import { SlideTracks } from "./slide-tracks";
+import { SlidePodium } from "./slide-podium";
 import { SlideLogistics } from "./slide-logistics";
 import { SlideSubmit } from "./slide-submit";
 import { SlideRubric } from "./slide-rubric";
@@ -29,7 +30,8 @@ export const slides: SlideDefinition[] = [
   { id: "mentors", title: "Mentores", Component: SlideMentors },
   { id: "concepts", title: "Conceptos", Component: SlideConcepts },
   { id: "prizes", title: "Premios y créditos", Component: SlidePrizes },
-  { id: "tracks", title: "Tracks y podio", Component: SlideTracks },
+  { id: "tracks", title: "Tracks de sponsors", Component: SlideTracks },
+  { id: "podium", title: "Ganadores generales", Component: SlidePodium },
   { id: "logistics", title: "Logística", Component: SlideLogistics },
   { id: "submit", title: "Cómo enviar", Component: SlideSubmit },
   { id: "rubric", title: "Cómo se evalúa", Component: SlideRubric },

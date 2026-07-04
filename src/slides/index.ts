@@ -1,4 +1,5 @@
 import type { SlideDefinition } from "../deck/types";
+import { SlideBackdrop } from "./slide-backdrop";
 import { SlideWelcome } from "./slide-welcome";
 import { SlideOrigin } from "./slide-origin";
 import { SlideRebrand } from "./slide-rebrand";
@@ -20,6 +21,7 @@ import { SlideRubric } from "./slide-rubric";
  * intentionally no slide engine; this array is the only shared coordination.
  */
 export const slides: SlideDefinition[] = [
+  { id: "backdrop", title: "Sponsors", Component: SlideBackdrop },
   { id: "welcome", title: "Bienvenidos", Component: SlideWelcome },
   { id: "origin", title: "Origen · Cursor SV", Component: SlideOrigin },
   { id: "rebrand", title: "Cursor SV → AiLabs", Component: SlideRebrand },

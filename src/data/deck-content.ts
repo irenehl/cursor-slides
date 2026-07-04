@@ -26,11 +26,10 @@ export const deckStats: DeckStat[] = [
     sublabel: "Aliados locales e internacionales",
   },
   {
-    // PLACEHOLDER — reemplazar con el monto real recaudado en créditos.
-    value: 250,
+    value: 110,
     prefix: "$",
     suffix: "K+",
-    label: "En créditos",
+    label: "En créditos y premios",
     sublabel: "Recaudados para la comunidad",
   },
   {
